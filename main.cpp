@@ -3,27 +3,26 @@
 #include <string>
 using namespace std;
 
-// Structure to store menu item details
+
 struct MenuItem {
     string name;
     string category;
     double price;
 };
 
-// Order class
+
 class Order {
 private:
     double tax;
     double serviceCharge;
 
 public:
-    // Constructor with default values
+    
     Order(double t = 5.0, double s = 5.0) {
         tax = t;
         serviceCharge = s;
     }
 
-    // Function to print the bill
     void printBill(string title, double subtotal,
                    double discount = 0) {
 
@@ -59,7 +58,6 @@ public:
     }
 };
 
-// Cafe class
 class Cafe {
 private:
     MenuItem menu[6];
@@ -68,7 +66,6 @@ private:
 
 public:
 
-    // Constructor to initialise menu
     Cafe() {
 
         menu[0] = {"Burger", "Fast Food", 120};
@@ -79,7 +76,6 @@ public:
         menu[5] = {"Cold Coffee", "Beverage", 110};
     }
 
-    // Display menu
     void displayMenu() {
 
         cout << "\n=========== CAFE MENU ===========\n";
@@ -95,12 +91,12 @@ public:
         cout << "=================================\n";
     }
 
-    // Access menu item
+   
     MenuItem getItem(int index) {
         return menu[index];
     }
 
-    // OVERLOADING 1: Price a single item
+    
     void priceOrder(MenuItem item) {
 
         double subtotal = item.price;
