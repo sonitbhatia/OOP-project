@@ -103,3 +103,66 @@ public:
 
         order.printBill("Single Item", subtotal);
     }
+    void priceOrder(MenuItem items[], int count) {
+
+        double subtotal = 0;
+
+        for (int i = 0; i < count; i++) {
+
+            subtotal += items[i].price;
+        }
+
+        order.printBill("Multiple Items", subtotal);
+    }
+
+    void priceOrder(MenuItem items[], int count,
+                    double discount) {
+
+        double subtotal = 0;
+
+        for (int i = 0; i < count; i++) {
+
+            subtotal += items[i].price;
+        }
+
+        double discountAmount = subtotal * discount / 100;
+
+        order.printBill("Combo Offer", subtotal, discountAmount);
+    }
+};
+
+int main() {
+
+    Cafe cafe;
+
+    cafe.displayMenu();
+
+    cout << "\n*** BILL 1: SINGLE ITEM ***\n";
+
+    MenuItem item1 = cafe.getItem(0);
+
+    cafe.priceOrder(item1);
+
+
+    cout << "\n*** BILL 2: MULTIPLE ITEMS ***\n";
+
+    MenuItem orderItems[] = {
+        cafe.getItem(1),
+        cafe.getItem(2),
+        cafe.getItem(4)
+    };
+
+    cafe.priceOrder(orderItems, 3);
+
+    cout << "\n*** BILL 3: COMBO OFFER ***\n";
+
+    MenuItem comboItems[] = {
+        cafe.getItem(0),
+        cafe.getItem(2),
+        cafe.getItem(4)
+    };
+
+    cafe.priceOrder(comboItems, 3, 15);
+
+    return 0;
+}
